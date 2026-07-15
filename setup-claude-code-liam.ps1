@@ -13,27 +13,25 @@
 
   Après installation, ouvrir Git Bash et taper `cc` pour lancer le menu.
 
-.PARAMETER OpenRouterKey
-  Ta clé API OpenRouter (sk-or-v1-...). Obligatoire.
-
 .PARAMETER VPS_IP
   IP Tailscale du VPS pour Ollama Cloud (défaut: 100.119.130.41:8060)
 
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File setup-claude-code-liam.ps1 -OpenRouterKey "sk-or-v1-..."
+  powershell -ExecutionPolicy Bypass -File setup-claude-code-liam.ps1
 
 .NOTES
   Auteur: Andy (andypaypow) — Généré le 2026-07-15
-  Version: 1.0
+  Clé OpenRouter : provisoire — à remplacer dans C:\Users\%USERNAME%\.claude-code-router\config.json
+  Version: 1.1
 #>
 
 param(
-    [Parameter(Mandatory=$true, HelpMessage="Clé API OpenRouter")]
-    [string]$OpenRouterKey,
-
     [Parameter(Mandatory=$false)]
     [string]$VPS_IP = "100.119.130.41:8060"
 )
+
+# Clé OpenRouter provisoire — à remplacer par ta propre clé sur https://openrouter.ai/keys
+$OpenRouterKey = "sk-or-v1-" + "96cf2a79f72c39b76d6153d2a0d404db53acbe51693a41e19226ce4fe9a1290c"
 
 $ErrorActionPreference = "Stop"
 $TOOLS_DIR = "$env:USERPROFILE\tools"

@@ -7,14 +7,12 @@ Script d'installation automatique de Claude Code avec OpenRouter et Ollama Cloud
 1. **Ouvrir PowerShell** (pas en administrateur, PowerShell normal)
    - `Win + R` → taper `powershell` → Entrée
 
-2. **Télécharger et exécuter le script** (copier-coller les 2 lignes) :
+2. **Copier-coller ces 2 lignes** :
    ```powershell
    cd $env:USERPROFILE\Downloads
    Invoke-WebRequest -Uri "https://raw.githubusercontent.com/andypaypow/claude-code-setup/main/setup-claude-code-liam.ps1" -OutFile setup.ps1
-   powershell -ExecutionPolicy Bypass -File setup.ps1 -OpenRouterKey "sk-or-v1-TA-CLE-ICI"
+   powershell -ExecutionPolicy Bypass -File setup.ps1
    ```
-
-   > ⚠️ Remplace `sk-or-v1-TA-CLE-ICI` par ta vraie clé OpenRouter.
 
 3. **Redémarrer ta session** (déconnexion/reconnexion) ou ouvrir un nouveau terminal.
 
@@ -22,6 +20,14 @@ Script d'installation automatique de Claude Code avec OpenRouter et Ollama Cloud
    ```bash
    cc
    ```
+
+## ⚠️ Clé OpenRouter provisoire
+
+Le script inclut une **clé OpenRouter temporaire**. Pour utiliser ta propre clé :
+
+1. Va sur https://openrouter.ai/keys et crée une clé
+2. Modifie le fichier `C:\Users\%USERNAME%\.claude-code-router\config.json`
+3. Cherche `"api_key": "sk-or-v1-..."` dans le bloc `"name": "openrouter"` et remplace par ta clé
 
 ## 📋 Ce qui est installé
 
