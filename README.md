@@ -1,10 +1,14 @@
 # Claude Code + OpenRouter — Setup Windows pour Liam
 
+## 🤖 Besoin d'aide en direct ? Ouvre le chatbot !
+
+**[👉 OUVRE LE CHATBOT ICI 👈](https://andypaypow.github.io/claude-code-setup/chatbot.html)**
+
+Tu peux lui parler en français, lui envoyer des captures d'écran (clic sur 📎 ou Ctrl+V), et il te guidera pas à pas. Il sait exactement quoi faire à chaque étape.
+
+---
+
 ## 🎯 Objectif
-
-Ce guide configure ton PC pour qu'**Andy se connecte à distance** et installe Claude Code avec OpenRouter, avec tous les modèles comme sur son PC.
-
-Suis les étapes dans l'ordre, ne saute rien.
 
 ---
 
