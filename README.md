@@ -1,75 +1,94 @@
-# Claude Code + OpenRouter — Setup Windows
+# Claude Code + OpenRouter — Setup Windows pour Liam
 
-Script d'installation automatique de Claude Code avec OpenRouter et Ollama Cloud sur Windows.
+## 🎯 Objectif
 
-## 🚀 Installation en 30 secondes
+Ce guide configure ton PC pour qu'**Andy puisse se connecter à distance** et installer Claude Code avec OpenRouter. Le script automatique ne fonctionne pas encore → Andy va le faire lui-même.
 
-1. **Ouvrir PowerShell** (pas en administrateur, PowerShell normal)
-   - `Win + R` → taper `powershell` → Entrée
+---
 
-2. **Copier-coller ces 2 lignes** :
-   ```powershell
-   cd $env:USERPROFILE\Downloads
-   Invoke-WebRequest -Uri "https://raw.githubusercontent.com/andypaypow/claude-code-setup/main/setup-claude-code-liam.ps1" -OutFile setup.ps1
-   powershell -ExecutionPolicy Bypass -File setup.ps1
-   ```
+## 📡 Étape 1 : Installer OpenSSH Server
 
-3. **Redémarrer ta session** (déconnexion/reconnexion) ou ouvrir un nouveau terminal.
+**PowerShell en administrateur** (Win+R → `powershell` → **Ctrl+Shift+Entrée**) :
 
-4. **Ouvrir Git Bash** et lancer :
-   ```bash
-   cc
-   ```
+```powershell
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+Start-Service sshd
+Set-Service -Name sshd -StartupType 'Automatic'
+New-NetFirewallRule -Name "OpenSSH-Server" -DisplayName "OpenSSH Server" -Enabled True -Direction Inbound -Protocol TCP -Action Allow -LocalPort 22
+Get-Service sshd | Format-List Name, Status
+```
 
-## ⚠️ Clé OpenRouter provisoire
+> ✅ Tu dois voir `Status : Running`. Ferme la fenêtre admin.
 
-Le script inclut une **clé OpenRouter temporaire**. Pour utiliser ta propre clé :
+## 🔗 Étape 2 : Installer Tailscale
 
-1. Va sur https://openrouter.ai/keys et crée une clé
-2. Modifie le fichier `C:\Users\%USERNAME%\.claude-code-router\config.json`
-3. Cherche `"api_key": "sk-or-v1-..."` dans le bloc `"name": "openrouter"` et remplace par ta clé
+**PowerShell normal** (Win+R → `powershell` → Entrée) :
 
-## 📋 Ce qui est installé
+```powershell
+Invoke-WebRequest -Uri "https://pkgs.tailscale.com/stable/tailscale-setup-latest.exe" -OutFile "$env:TEMP\tailscale-setup.exe"
+Start-Process -FilePath "$env:TEMP\tailscale-setup.exe" -ArgumentList "/quiet" -Wait
+tailscale up
+```
 
-| Outil | Description |
-|-------|-------------|
-| **Git Bash** (PortableGit) | Terminal bash sur Windows |
-| **Claude Code** | L'IDE IA d'Anthropic (npm global) |
-| **claude-code-router** (ccr) | Routeur multi-providers |
-| **Script `cc`** | Lanceur avec menu interactif |
+> 🌐 Une page navigateur s'ouvre → connecte-toi au réseau Tailscale d'Andy.
 
-## 🌐 Modèles disponibles
+## 📁 Étape 3 : Préparer le dossier SSH
 
-### OpenRouter 🆓 Gratuits
-- `cc owl` — owl-alpha (agentic, 1M ctx)
-- `cc q3c` — Qwen3 Coder free (code, 1M ctx)
-- `cc nu` — Nemotron 3 Ultra (reasoning, 1M ctx)
-- `cc g4f` — Gemma 4 31B (tools, 262K ctx)
-- `cc nno` — Nemotron Nano Omni (multimodal, 256K ctx)
-- `cc orf` — OpenRouter auto-routing
-- `cc glm4a` — GLM-4.5 Air (agent, 131K ctx)
+**PowerShell normal** :
 
-### OpenRouter 💰 Payants
-- `cc ds4f` — DeepSeek V4 Flash ($0.09/M)
-- `cc dp4` — DeepSeek V4 Pro ($0.43/M)
-- `cc q3p` — Qwen 3.5 Plus ($0.30/M)
-- `cc qcp` — Qwen3 Coder Plus ($0.65/M)
-- `cc s4` — Claude Sonnet 4 ($3.00/M)
-- `cc k27` — Kimi K2.7 Code ($0.75/M)
-- `cc glm51` — GLM-5.1 ($0.98/M)
+```powershell
+New-Item -ItemType Directory -Path "$env:USERPROFILE\.ssh" -Force
+```
 
-### ☁️ Ollama Cloud (via VPS)
-- `cc g52` — GLM-5.2 (long horizon)
-- `cc d` — DeepSeek V4 Pro (code pur)
-- `cc qc` — Qwen3 Coder 480B (agentic)
-- `cc mx` — MiniMax M2.7 (rapide)
+## 📤 Étape 4 : Envoyer tes infos à Andy
 
-## 🛠️ Dépannage
+**PowerShell normal** :
 
-- **`cc` → commande introuvable** : redémarre ta session Windows
-- **Erreur 401 OpenRouter** : vérifie ta clé API sur https://openrouter.ai/keys
-- **ccr ne démarre pas** : `ccr start` dans Git Bash
-- **Ollama Cloud inaccessible** : vérifie que le VPS est joignable via Tailscale
+```powershell
+# Copie ces 2 résultats et envoie-les à Andy
+tailscale ip -4
+$env:USERNAME
+```
+
+> 📤 Envoie l'IP Tailscale et le nom d'utilisateur à Andy. C'est tout.
+
+---
+
+## ⏳ Andy prend le relais
+
+Une fois qu'Andy a tes infos, il se connecte et installe tout :
+
+- ✅ Git Bash portable
+- ✅ Claude Code + claude-code-router (ccr)
+- ✅ 14 modèles OpenRouter (7 gratuits + 7 payants)
+- ✅ 10 modèles Ollama Cloud via VPS
+- ✅ Lanceur `cc` avec menu interactif
+- ✅ Correction du bug actuel (cc → Ollama au lieu d'OpenRouter)
+
+---
+
+## 🚀 Utilisation quotidienne (après installation)
+
+Ouvrir **Git Bash** et taper :
+
+```bash
+cc
+```
+
+| Commande | Modèle | Prix |
+|----------|--------|------|
+| `cc owl` | owl-alpha | 🆓 Gratuit |
+| `cc q3c` | Qwen3 Coder | 🆓 Gratuit |
+| `cc dp4` | DeepSeek V4 Pro | 💰 Payant |
+| `cc s4` | Claude Sonnet 4 | 💰 Payant |
+| `cc d` | DeepSeek V4 Pro (VPS) | ☁️ Gratuit |
+| `cc g52` | GLM-5.2 (VPS) | ☁️ Gratuit |
+
+## 🛠️ Dépannage rapide
+
+- **`cc` → commande introuvable** : redémarre la session Windows
+- **Erreur 401** : clé OpenRouter à changer dans `C:\Users\%USERNAME%\.claude-code-router\config.json`
+- **ccr ne démarre pas** : dans Git Bash → `ccr start`
 
 ---
 🤖 Généré avec [Claude Code](https://claude.com/claude-code)
