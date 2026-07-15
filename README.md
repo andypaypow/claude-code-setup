@@ -20,17 +20,17 @@ Get-Service sshd | Format-List Name, Status
 
 > ✅ Tu dois voir `Status : Running`. Ferme la fenêtre admin.
 
-## 🔗 Étape 2 : Installer Tailscale
+## 🔗 Étape 2 : Rejoindre le réseau Tailscale d'Andy
 
-**PowerShell normal** (Win+R → `powershell` → Entrée) :
+> ⚠️ **Avant cette étape, Andy doit t'inviter dans son réseau Tailscale.** Il va sur https://login.tailscale.com/admin → Users → Invite external user → il met ton email. Tu reçois un lien par email, tu cliques et tu acceptes.
+
+Une fois l'invitation acceptée, **PowerShell normal** :
 
 ```powershell
-Invoke-WebRequest -Uri "https://pkgs.tailscale.com/stable/tailscale-setup-latest.exe" -OutFile "$env:TEMP\tailscale-setup.exe"
-Start-Process -FilePath "$env:TEMP\tailscale-setup.exe" -ArgumentList "/quiet" -Wait
 tailscale up
 ```
 
-> 🌐 Une page navigateur s'ouvre → connecte-toi au réseau Tailscale d'Andy.
+> 🌐 Une page navigateur s'ouvre → connecte-toi avec le compte que tu as créé. Ton PC apparaît maintenant dans le réseau d'Andy.
 
 ## 📁 Étape 3 : Préparer le dossier SSH
 
@@ -45,18 +45,18 @@ New-Item -ItemType Directory -Path "$env:USERPROFILE\.ssh" -Force
 **PowerShell normal** :
 
 ```powershell
-# Copie ces 2 résultats et envoie-les à Andy
+# Exécute ces 2 commandes et envoie les résultats à Andy
 tailscale ip -4
 $env:USERNAME
 ```
 
-> 📤 Envoie l'IP Tailscale et le nom d'utilisateur à Andy. C'est tout.
+> 📤 Envoie l'IP et le username à Andy. C'est tout ce dont il a besoin.
 
 ---
 
 ## ⏳ Andy prend le relais
 
-Une fois qu'Andy a tes infos, il se connecte et installe tout :
+Une fois qu'Andy a tes infos, il se connecte en SSH sur ton PC et installe tout :
 
 - ✅ Git Bash portable
 - ✅ Claude Code + claude-code-router (ccr)
